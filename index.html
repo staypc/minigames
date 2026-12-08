@@ -763,7 +763,7 @@ h4{font-size:var(--ui-fs-m);line-height:1.35}
 <header class="ui-seitenkopf">
   <div class="ui-seite">
     <h1>UDO Mini-Game <span class="ui-pill weih">Weihnachtsedition</span></h1>
-    <p>Du bist das OR-Modell! Ordne 15 CDs den 4 DCs zu. Wähle einen Standort für das 5. DC und spiele mit den Pickpreisen. Der Optimizer kennt die beste Lösung. Kommst Du ihr nahe?</p>
+    <p>Du bist das OR-Modell! Ordne 15 CDs (Cross-Docking-Stations) den 4 DCs (Distribution Centers) zu. Das globale Optimum kann trotz perfekter Zuordnung verfehlt sein. Brauchen wir doch ein 5. DC? Der Optimizer kennt die beste Lösung. Kommst Du ihr nahe?</p>
   </div>
   <div class="kopfschnee" aria-hidden="true"><i style="left:11%;--d:14s;--w:3px;animation-delay:-0s"></i><i style="left:48%;--d:19s;--w:4px;animation-delay:-3s"></i><i style="left:85%;--d:15s;--w:5px;animation-delay:-6s"></i><i style="left:22%;--d:20s;--w:3px;animation-delay:-9s"></i><i style="left:59%;--d:16s;--w:4px;animation-delay:-12s"></i><i style="left:96%;--d:21s;--w:5px;animation-delay:-2s"></i><i style="left:33%;--d:17s;--w:3px;animation-delay:-5s"></i><i style="left:70%;--d:22s;--w:4px;animation-delay:-8s"></i><i style="left:7%;--d:18s;--w:5px;animation-delay:-11s"></i><i style="left:44%;--d:14s;--w:3px;animation-delay:-1s"></i><i style="left:81%;--d:19s;--w:4px;animation-delay:-4s"></i><i style="left:18%;--d:15s;--w:5px;animation-delay:-7s"></i><i style="left:55%;--d:20s;--w:3px;animation-delay:-10s"></i><i style="left:92%;--d:16s;--w:4px;animation-delay:-0s"></i><i style="left:29%;--d:21s;--w:5px;animation-delay:-3s"></i><i style="left:66%;--d:17s;--w:3px;animation-delay:-6s"></i><i style="left:3%;--d:22s;--w:4px;animation-delay:-9s"></i><i style="left:40%;--d:18s;--w:5px;animation-delay:-12s"></i><i style="left:77%;--d:14s;--w:3px;animation-delay:-2s"></i><i style="left:14%;--d:19s;--w:4px;animation-delay:-5s"></i><i style="left:51%;--d:15s;--w:5px;animation-delay:-8s"></i><i style="left:88%;--d:20s;--w:3px;animation-delay:-11s"></i><i style="left:25%;--d:16s;--w:4px;animation-delay:-1s"></i><i style="left:62%;--d:21s;--w:5px;animation-delay:-4s"></i><i style="left:99%;--d:17s;--w:3px;animation-delay:-7s"></i><i style="left:36%;--d:22s;--w:4px;animation-delay:-10s"></i></div>
   <svg class="lichter" viewBox="0 0 1200 46" preserveAspectRatio="none" aria-hidden="true"><path d="M0 4Q50 40 100 4T200 4T300 4T400 4T500 4T600 4T700 4T800 4T900 4T1000 4T1100 4T1200 4" fill="none" stroke="#3b4a7a" stroke-width="2" vector-effect="non-scaling-stroke"/></svg>
@@ -827,7 +827,7 @@ h4{font-size:var(--ui-fs-m);line-height:1.35}
 
 <footer class="ui-fuss">
   <div class="ui-seite">
-    <span class="ui-quelle">Fiktive Beispieldaten für die UDO-Vorstellung. CD = Cross Dock, DC = Distribution Center. Kosten in T€ pro Woche, Mengen in Tsd. Kolli pro Woche, Pickpreis in € pro Kolli. Standorte, Preise und Karte sind frei erfunden und stilisiert.</span>
+    <span class="ui-quelle">Fiktive Beispieldaten für die UDO-Vorstellung. CD = Cross-Docking-Station, DC = Distribution Center. Kosten in T€ pro Woche, Mengen in Tsd. Kolli pro Woche, Pickpreis in € pro Kolli. Standorte, Preise und Karte sind frei erfunden und stilisiert.</span>
     <span class="ui-quelle">Frohe Weihnachten!</span>
   </div>
 </footer>
@@ -845,7 +845,7 @@ const VZ = [
   {id:'NW',name:'DC Nordwest', lon:3.6, lat:51.0, cap:300, pick:0.55, fix:0,  option:false},
   {id:'SW',name:'DC Südwest',  lon:1.5, lat:44.0, cap:300, pick:0.30, fix:0,  option:false},
   {id:'M', name:'DC Mitte',    lon:10.0,lat:49.6, cap:300, pick:0.85, fix:0,  option:false},
-  {id:'O', name:'DC Ost',      lon:17.8,lat:51.0, cap:300, pick:0.20, fix:0,  option:false},
+  {id:'O', name:'DC Ost',      lon:19.6,lat:50.4, cap:300, pick:0.20, fix:0,  option:false},
   {id:'N', name:'Option Nord', lon:12.0,lat:56.0, cap:220, pick:0.40, fix:40, option:true},
   {id:'S', name:'Option Süd',  lon:11.8,lat:44.4, cap:340, pick:0.15, fix:55, option:true},
 ];
@@ -920,7 +920,7 @@ const VZ = [
   {id:'NW',name:'DC Nordwest', lon:3.6, lat:51.0, cap:300, pick:0.55, fix:0,  option:false},
   {id:'SW',name:'DC Südwest',  lon:1.5, lat:44.0, cap:300, pick:0.30, fix:0,  option:false},
   {id:'M', name:'DC Mitte',    lon:10.0,lat:49.6, cap:300, pick:0.85, fix:0,  option:false},
-  {id:'O', name:'DC Ost',      lon:17.8,lat:51.0, cap:300, pick:0.20, fix:0,  option:false},
+  {id:'O', name:'DC Ost',      lon:19.6,lat:50.4, cap:300, pick:0.20, fix:0,  option:false},
   {id:'N', name:'Option Nord', lon:12.0,lat:56.0, cap:220, pick:0.40, fix:40, option:true},
   {id:'S', name:'Option Süd',  lon:11.8,lat:44.4, cap:340, pick:0.15, fix:55, option:true},
 ];
@@ -991,8 +991,27 @@ const $=id=>document.getElementById(id);
 const px=(lon)=> (lon+10)*15, py=(lat)=> (64-lat)*25;
 const OUTLINES=[[[-9.0,37.0],[-9.5,38.7],[-8.8,40.2],[-8.7,41.1],[-9.3,43.0],[-8.0,43.7],[-5.8,43.6],[-3.8,43.5],[-1.5,43.5],[-1.2,45.5],[-1.2,46.2],[-2.2,47.2],[-4.7,48.3],[-3.0,48.8],[-1.6,49.7],[0.1,49.5],[1.8,50.9],[3.0,51.3],[4.0,52.0],[4.7,52.9],[6.5,53.4],[7.0,53.4],[8.7,53.9],[8.1,55.0],[8.1,56.5],[10.6,57.7],[10.3,56.3],[9.8,55.0],[10.2,54.4],[10.9,54.0],[12.1,54.2],[13.6,54.6],[14.3,53.9],[16.5,54.5],[18.6,54.4],[20.0,54.8],[21.1,55.7],[21.0,56.5],[24.1,57.0],[24.5,58.4],[24.7,59.5],[28.0,59.5],[30.2,59.95],[28.7,60.7],[26.9,60.5],[25.0,60.15],[22.2,60.4],[21.5,61.5],[21.6,63.1],[25.4,65.0],[24.1,65.8],[22.2,65.6],[20.3,63.8],[17.3,62.4],[17.2,60.7],[18.9,59.3],[16.8,58.6],[16.4,56.7],[15.6,56.2],[14.2,55.4],[13.0,55.6],[12.7,56.0],[11.9,57.7],[10.7,59.5],[10.7,59.9],[8.0,58.1],[5.7,59.0],[5.2,60.4],[5.0,62.0],[7.0,63.0],[10.0,63.5],[12.0,66.0],[12.0,72.0],[36.0,72.0],[36.0,46.5],[30.7,46.5],[29.7,45.2],[28.7,44.2],[27.9,43.2],[27.5,42.5],[28.0,41.6],[26.5,40.7],[26.2,40.2],[25.9,40.85],[24.4,40.9],[23.8,40.2],[22.9,40.5],[22.9,39.2],[24.0,37.9],[23.0,36.5],[21.7,36.8],[21.4,38.2],[20.7,39.0],[19.9,39.7],[19.4,40.4],[19.4,41.3],[19.1,42.0],[18.1,42.6],[16.4,43.5],[15.2,44.1],[14.4,45.3],[13.6,45.1],[13.7,45.7],[12.4,45.4],[12.5,44.9],[13.5,43.6],[16.0,41.9],[16.9,41.1],[18.5,40.1],[17.2,40.4],[16.6,39.3],[15.7,37.9],[16.0,38.9],[15.6,40.0],[14.2,40.8],[12.2,41.8],[10.3,43.5],[9.8,44.1],[8.9,44.4],[7.3,43.7],[6.0,43.1],[5.0,43.3],[3.7,43.4],[3.0,42.7],[3.2,42.3],[2.2,41.4],[0.8,40.7],[-0.3,39.4],[-0.7,37.6],[-2.0,36.8],[-5.6,36.0],[-6.3,36.5],[-7.4,37.2]],[[-5.7,50.1],[-3.0,50.7],[1.3,51.2],[1.7,52.5],[0.3,53.0],[-0.2,54.0],[-1.5,55.0],[-2.0,56.0],[-2.0,57.5],[-3.4,57.7],[-4.0,58.6],[-5.1,58.6],[-6.0,57.5],[-5.5,56.0],[-4.8,55.0],[-3.2,54.8],[-3.0,53.4],[-4.5,53.3],[-4.2,52.5],[-5.2,51.8],[-3.2,51.4],[-4.5,51.0]],[[-6.0,52.2],[-6.1,53.5],[-5.7,54.5],[-7.2,55.2],[-8.6,54.3],[-10.0,53.8],[-9.8,52.2],[-10.3,51.8],[-8.4,51.6]],[[12.5,38.0],[15.6,38.2],[15.1,36.7],[12.4,37.5]],[[8.2,40.9],[9.7,41.0],[9.5,39.2],[8.5,39.0]],[[8.6,42.4],[9.4,43.0],[9.5,41.4],[8.8,41.6]],[[11.0,55.6],[12.6,56.0],[12.6,55.4],[11.5,55.2]]];
 const U=USP.map(u=>({x:px(u.lon),y:py(u.lat)})), V=VZ.map(v=>({x:px(v.lon),y:py(v.lat)}));
-const LABEL=['r','l','l','r','l','r'], LDY=[0,0,10,8,0,0];
+const LABEL=['l','l','r','r','l','r'], LDY=[0,0,0,8,0,0];
 const SHORT=n=>n.replace('DC ','').replace('Option ','Opt. ');                 // Seite des DC-Labels
+
+(function relax(){
+  const M=matchMedia('(max-width:640px)').matches, K=M?1.25:1, GAP=M?18:12;
+  const P=[...U.map((p,i)=>({p,r:(11+USP[i].vol/18)*K,w:1,k:'u'})),...V.map((p,j)=>({p,r:30*K,w:.6,k:'v',j}))];
+  const Lb=V.map((p,j)=>{const s=LABEL[j]; return {p:{x:0,y:0},r:(M?34:26),w:0,k:'l',j,off:s==='l'?[-(34+(M?34:24)),0]:[(34+(M?34:24)),0]};});
+  const ALL=[...P,...Lb];
+  P.forEach(o=>{o.x0=o.p.x;o.y0=o.p.y;});
+  for(let it=0;it<2500;it++){
+    Lb.forEach(l=>{l.p.x=V[l.j].x+l.off[0];l.p.y=V[l.j].y+l.off[1]+LDY[l.j]+4;});
+    for(let a=0;a<ALL.length;a++)for(let b=a+1;b<ALL.length;b++){
+      const A=ALL[a],B=ALL[b]; if(A.k==='l'&&B.k!=='u'||B.k==='l'&&A.k!=='u') continue;
+      let dx=B.p.x-A.p.x,dy=B.p.y-A.p.y,d=Math.hypot(dx,dy)||.01;
+      const dc=A.k==='v'||B.k==='v', lab=A.k==='l'||B.k==='l';
+      const need=A.r+B.r+(lab?4:dc?GAP+6:GAP)+(A.k==='v'&&B.k==='v'?30:0);
+      if(d<need){const f=(need-d)/d, s=A.w+B.w; A.p.x-=dx*f*A.w/s;A.p.y-=dy*f*A.w/s;B.p.x+=dx*f*B.w/s;B.p.y+=dy*f*B.w/s;}
+    }
+    P.forEach(o=>{o.p.x+=(o.x0-o.p.x)*.0015;o.p.y+=(o.y0-o.p.y)*.0015;o.p.x=Math.min(572,Math.max(28,o.p.x));o.p.y=Math.min(672,Math.max(28,o.p.y));});
+  }
+})();
 const BASE=VZ.map(v=>!v.option);
 const ACT=VZ.map((v,j)=>j).filter(j=>BASE[j]);
 const ACT_CFG=VZ.map((v,j)=>v.option?j:-1).filter(j=>j>=0).map(j=>{const c=BASE.slice();c[j]=true;return c;});
