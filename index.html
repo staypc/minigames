@@ -1198,12 +1198,14 @@ function render(moved){
   else if(!opt){$('kzScore').textContent='–';$('kzScoreInfo').textContent='Kein gültiges Netzwerk';$('sLoc').textContent='–';$('sGlob').textContent='–';bar('bLoc',0);bar('bGlob',0);$('erfolg').classList.remove('an');}
   else{
     const gi=globalBest(opts), gOpt=opts[gi], gap=(e.total/opt.total-1)*100, gGap=(e.total/gOpt.total-1)*100;
-    const sLoc=Math.max(0,Math.round(opt.total/e.total*100)), sGlob=Math.max(0,Math.round(gOpt.total/e.total*100));
+    const EPS=1e-7, locEx=e.total<=opt.total+EPS, globEx=e.total<=gOpt.total+EPS;
+    const sc=(r,ex)=>ex?'100':fmt(Math.min(99.9,Math.max(0,Math.floor(r*1000)/10)),1);   // 100 nur beim echten Optimum, sonst abgerundet
+    const sLoc=sc(opt.total/e.total,locEx), sGlob=sc(gOpt.total/e.total,globEx);
     let tier=0;
     if(!e.ok){$('kzScore').textContent='–';$('mbScore').textContent='–';$('kzScoreInfo').textContent='Erst alle Regeln einhalten';$('sLoc').textContent='–';$('sGlob').textContent='–';bar('bLoc',0);bar('bGlob',0);}
     else{
-      const locOK=gap<0.05, globOK=gGap<0.05; tier=globOK?2:locOK?1:0;
-      $('kzScore').textContent=sLoc;$('mbScore').textContent=sLoc;$('sLoc').textContent=sLoc;$('sGlob').textContent=sGlob;bar('bLoc',sLoc);bar('bGlob',sGlob);
+      const locOK=locEx, globOK=globEx; tier=globOK?2:locOK?1:0;
+      $('kzScore').textContent=sLoc;$('mbScore').textContent=sLoc;$('sLoc').textContent=sLoc;$('sGlob').textContent=sGlob;bar('bLoc',locEx?100:Math.min(99.9,opt.total/e.total*100));bar('bGlob',globEx?100:Math.min(99.9,gOpt.total/e.total*100));
       $('kzScoreInfo').textContent=locOK?`Optimum mit ${nAct} DC erreicht. Globales Optimum ${globOK?'erreicht':'nicht erreicht'}.`:`${fmt(gap)} % über dem Optimum mit ${nAct} DC.`;
     }
     const neu=tier>S.won;
