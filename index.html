@@ -643,6 +643,7 @@ h4{font-size:var(--ui-fs-m);line-height:1.35}
 .rel[aria-pressed="true"] small{color:#fff}
 .rel[aria-pressed="true"] i{box-shadow:0 0 0 3px #fff}
 .sx{display:none}
+.rel .voll{display:block}
 .rel .ui-delta{margin:0;white-space:nowrap}
 .rel .ui-pill{background:#fff;color:var(--pal-text)}
 .voll{color:var(--pal-status-rot);font-weight:700}
@@ -723,6 +724,8 @@ h4{font-size:var(--ui-fs-m);line-height:1.35}
   #karte .vzdelta{transform:translateY(6px)}
   #panel.sheet .rel{min-height:48px;padding:6px 12px}
   #panel.sheet .rel .det{display:none}
+  #panel.sheet .rel .voll{font-size:13px;line-height:1.25}
+  #panel.sheet .rel{padding:6px 10px}
   body.sheetoffen{padding-bottom:46vh}
   .erfolg.an{bottom:auto;top:72px}
   #karte .stadt{display:none}
@@ -1179,8 +1182,8 @@ function countTo(node,from,to,ms=380){
 const evalNow=a=>evaluate(a,S.active,S.pick);
 function violations(e){
   const bad=[];VZ.forEach((v,j)=>{if(!S.active[j])return;
-    if(e.load[j]>v.cap+1e-9)bad.push({j,t:'zu voll'});
-    else if(e.load[j]<v.cap*MINSHARE-1e-9)bad.push({j,t:'unter Minimum'});});
+    if(e.load[j]>v.cap+1e-9)bad.push({j,t:'über Kapazität'});
+    else if(e.load[j]<v.cap*MINSHARE-1e-9)bad.push({j,t:'unter Mindestauslastung'});});
   return bad;
 }
 let toastT=null;
@@ -1254,7 +1257,7 @@ function panel(e){
   let h=`<div class="relationen"><div class="relkopf"><span class="ui-pill">${u.name}</span><span class="ui-leise">Menge ${u.vol} Tsd. Kolli pro Woche</span><button type="button" class="ui-btn zweit sx" id="sx" aria-label="Schließen">×</button></div>`;
   VZ.forEach((v,j)=>{ if(!S.active[j])return;
     const tr=transport(i,j),pk=pickCost(i,j,S.pick),a=S.assign.slice();a[i]=j;const ev=evalNow(a),dl=ev.total-e.total;
-    const notes=[];if(j!==cj){if(ev.load[j]>v.cap+1e-9)notes.push('Kapazität voll');if(e.load[cj]-u.vol<VZ[cj].cap*MINSHARE-1e-9)notes.push(VZ[cj].name+' unter Minimum');}
+    const notes=[];if(j!==cj){if(ev.load[j]>v.cap+1e-9)notes.push('Kapazität würde überschritten');}else if(e.load[cj]-u.vol<VZ[cj].cap*MINSHARE-1e-9)notes.push('Mindestauslastung würde unterschritten');
     const right=j===cj?'<span class="ui-pill">Aktuell</span>':`<span class="ui-delta${dl>0?' neg':''}">${dl<0?'−':'+'}${fmt(Math.abs(dl))} T€ ${dl<0?'günstiger':'teurer'}</span>`;
     h+=`<button type="button" class="rel" data-j="${j}" aria-pressed="${j===cj}" style="--c:${COLORS[j]}"><i></i><span><b>${v.name}</b><small><span class="det">${KM[i][j]} km · Transport ${fmt(tr)} · Pick ${fmt(pk)} T€</span>${notes.length?`<span class="voll">${notes.join(', ')}</span>`:''}</small></span>${right}</button>`;
   });
