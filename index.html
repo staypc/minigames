@@ -738,7 +738,7 @@ h4{font-size:var(--ui-fs-m);line-height:1.35}
   .ui-sektion .steuerung .rechts{order:4;display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0;width:auto;background:#fff;border-radius:var(--ui-r);padding:16px;box-shadow:var(--ui-schatten-weiss)}
   .steuerung .rechts .ui-btn{width:100%;min-height:48px;padding:0 8px;font-size:14px}
   .ui-sektion .kennzahlen{order:5}
-  .ui-sektion>.ui-seite>.ui-karte[aria-label="DC und Pickpreise"]{order:6}
+  .ui-sektion>.ui-seite>.ui-karte[aria-label="VZ und Pickpreise"]{order:6}
   .ui-sektion>.ui-seite>.ui-kasten{order:7}
   .vzkasten .ui-btn{min-height:44px}
   .kz-zuege{display:none}
@@ -763,7 +763,7 @@ h4{font-size:var(--ui-fs-m);line-height:1.35}
 <header class="ui-seitenkopf">
   <div class="ui-seite">
     <h1>UDO Mini-Game <span class="ui-pill weih">Weihnachtsedition</span></h1>
-    <p>Du bist das OR-Modell! Ordne 15 CDs (Cross-Docking-Stations) den 4 DCs (Distribution Centers) zu. Das globale Optimum kann trotz perfekter Zuordnung verfehlt sein. Brauchen wir doch ein 5. DC? Der Optimizer kennt die beste Lösung. Kommst Du ihr nahe?</p>
+    <p>Du bist das OR-Modell! Ordne 15 USPs den 4 VZs zu. Das globale Optimum kann trotz perfekter Zuordnung verfehlt sein. Brauchen wir doch ein 5. VZ? Der Optimizer kennt die beste Lösung. Kommst Du ihr nahe?</p>
   </div>
   <div class="kopfschnee" aria-hidden="true"><i style="left:11%;--d:14s;--w:3px;animation-delay:-0s"></i><i style="left:48%;--d:19s;--w:4px;animation-delay:-3s"></i><i style="left:85%;--d:15s;--w:5px;animation-delay:-6s"></i><i style="left:22%;--d:20s;--w:3px;animation-delay:-9s"></i><i style="left:59%;--d:16s;--w:4px;animation-delay:-12s"></i><i style="left:96%;--d:21s;--w:5px;animation-delay:-2s"></i><i style="left:33%;--d:17s;--w:3px;animation-delay:-5s"></i><i style="left:70%;--d:22s;--w:4px;animation-delay:-8s"></i><i style="left:7%;--d:18s;--w:5px;animation-delay:-11s"></i><i style="left:44%;--d:14s;--w:3px;animation-delay:-1s"></i><i style="left:81%;--d:19s;--w:4px;animation-delay:-4s"></i><i style="left:18%;--d:15s;--w:5px;animation-delay:-7s"></i><i style="left:55%;--d:20s;--w:3px;animation-delay:-10s"></i><i style="left:92%;--d:16s;--w:4px;animation-delay:-0s"></i><i style="left:29%;--d:21s;--w:5px;animation-delay:-3s"></i><i style="left:66%;--d:17s;--w:3px;animation-delay:-6s"></i><i style="left:3%;--d:22s;--w:4px;animation-delay:-9s"></i><i style="left:40%;--d:18s;--w:5px;animation-delay:-12s"></i><i style="left:77%;--d:14s;--w:3px;animation-delay:-2s"></i><i style="left:14%;--d:19s;--w:4px;animation-delay:-5s"></i><i style="left:51%;--d:15s;--w:5px;animation-delay:-8s"></i><i style="left:88%;--d:20s;--w:3px;animation-delay:-11s"></i><i style="left:25%;--d:16s;--w:4px;animation-delay:-1s"></i><i style="left:62%;--d:21s;--w:5px;animation-delay:-4s"></i><i style="left:99%;--d:17s;--w:3px;animation-delay:-7s"></i><i style="left:36%;--d:22s;--w:4px;animation-delay:-10s"></i></div>
   <svg class="lichter" viewBox="0 0 1200 46" preserveAspectRatio="none" aria-hidden="true"><path d="M0 4Q50 40 100 4T200 4T300 4T400 4T500 4T600 4T700 4T800 4T900 4T1000 4T1100 4T1200 4" fill="none" stroke="#3b4a7a" stroke-width="2" vector-effect="non-scaling-stroke"/></svg>
@@ -779,7 +779,7 @@ h4{font-size:var(--ui-fs-m);line-height:1.35}
 
     <section class="ui-karte keinlift steuerkarte" aria-label="Steuerung">
       <div class="steuerung">
-        <ol class="anleitung"><li>CD antippen</li><li>DC antippen</li><li>5. DC: gestrichelten Standort antippen (nochmal tippen = abwählen)</li></ol>
+        <ol class="anleitung"><li>USP antippen</li><li>VZ antippen</li><li>5. VZ: gestrichelten Standort antippen (nochmal tippen = abwählen)</li></ol>
         <div class="rechts">
           <button id="bopt" class="ui-btn" type="button">Optimum zeigen</button>
           <button id="bglob" class="ui-btn" type="button">Globales Optimum zeigen</button>
@@ -792,10 +792,10 @@ h4{font-size:var(--ui-fs-m);line-height:1.35}
     <section class="ui-kennzahlen kennzahlen" aria-live="polite">
       <div class="ui-kz"><span class="ui-label">Gesamtkosten</span><span class="ui-gross" id="kzKosten">–</span><span class="ui-info" id="kzKostenInfo">T€ pro Woche</span></div>
       <div class="ui-kz kz-score"><span class="ui-label">Score</span><span class="ui-gross" id="kzScore">–</span><span class="ui-info" id="kzScoreInfo">Abstand zum Optimum</span>
-        <div class="sbalken"><div class="szeile"><span id="lLoc">Optimum mit 4 DC</span><b id="sLoc">–</b></div><div class="ui-fortschritt"><i id="bLoc" style="--w:0"></i></div></div>
+        <div class="sbalken"><div class="szeile"><span id="lLoc">Optimum mit 4 VZ</span><b id="sLoc">–</b></div><div class="ui-fortschritt"><i id="bLoc" style="--w:0"></i></div></div>
         <div class="sbalken"><div class="szeile"><span>Globales Optimum</span><b id="sGlob">–</b></div><div class="ui-fortschritt"><i id="bGlob" style="--w:0"></i></div></div></div>
       <div class="ui-kz"><span class="ui-label">Kapazität</span><span class="ui-gross" id="kzKap">–</span><span class="ui-info" id="kzKapInfo"></span></div>
-      <div class="ui-kz kz-zuege"><span class="ui-label">Züge</span><span class="ui-gross" id="kzZuege">0</span><span class="ui-info">Verschobene CD</span></div>
+      <div class="ui-kz kz-zuege"><span class="ui-label">Züge</span><span class="ui-gross" id="kzZuege">0</span><span class="ui-info">Verschobene USP</span></div>
     </section>
 
     <div class="ui-hinweis erfolg" id="erfolg" role="status" aria-live="polite"><b id="erfolgTitel"></b><span id="erfolgText"></span></div>
@@ -803,7 +803,7 @@ h4{font-size:var(--ui-fs-m);line-height:1.35}
     <div class="spiel">
       <section class="ui-karte keinlift" aria-label="Deutschlandkarte">
         <h2 style="font-size:var(--ui-fs-l)">Netzwerk</h2>
-        <div class="kartenwrap"><svg id="karte" viewBox="0 0 600 700" role="group" aria-label="Europakarte mit CD und DC"></svg></div>
+        <div class="kartenwrap"><svg id="karte" viewBox="0 0 600 700" role="group" aria-label="Europakarte mit USP und VZ"></svg></div>
         <div class="legende2" id="legende"></div>
       </section>
 
@@ -812,13 +812,13 @@ h4{font-size:var(--ui-fs-m);line-height:1.35}
         <div id="panel"></div>
         <div class="ui-kasten" style="margin-top:var(--ui-a-m)">
           <h3>So rechnet das Spiel</h3>
-          <p>Jede Relation von CD zu DC hat eine Menge und Kosten: Transport (Menge mal Entfernung mal Kostensatz) plus Pick (Menge mal Pickpreis des DC). Ein neuer Standort kostet zusätzlich Fixkosten. Jedes DC braucht eine Mindestauslastung und darf seine Kapazität nicht überschreiten. Das Optimum bestimmt der Optimizer exakt.</p>
+          <p>Jede Relation von USP zu VZ hat eine Menge und Kosten: Transport (Menge mal Entfernung mal Kostensatz) plus Pick (Menge mal Pickpreis des VZ). Ein neuer Standort kostet zusätzlich Fixkosten. Jedes VZ braucht eine Mindestauslastung und darf seine Kapazität nicht überschreiten. Das Optimum bestimmt der Optimizer exakt.</p>
         </div>
       </section>
     </div>
 
-    <section class="ui-karte keinlift" aria-label="DC und Pickpreise">
-      <h2 style="font-size:var(--ui-fs-l)">DC und Pickpreise</h2>
+    <section class="ui-karte keinlift" aria-label="VZ und Pickpreise">
+      <h2 style="font-size:var(--ui-fs-l)">VZ und Pickpreise</h2>
       <p class="ui-leise">Verschiebe die Regler: Ein günstiger Pickpreis kann längere Hauptläufe wettmachen.</p>
       <div class="vzliste" id="vzliste"></div>
     </section>
@@ -827,7 +827,7 @@ h4{font-size:var(--ui-fs-m);line-height:1.35}
 
 <footer class="ui-fuss">
   <div class="ui-seite">
-    <span class="ui-quelle">Fiktive Beispieldaten für die UDO-Vorstellung. CD = Cross-Docking-Station, DC = Distribution Center. Kosten in T€ pro Woche, Mengen in Tsd. Kolli pro Woche, Pickpreis in € pro Kolli. Standorte, Preise und Karte sind frei erfunden und stilisiert.</span>
+    <span class="ui-quelle">Fiktive Beispieldaten für die UDO-Vorstellung. Kosten in T€ pro Woche, Mengen in Tsd. Kolli pro Woche, Pickpreis in € pro Kolli. Standorte, Preise und Karte sind frei erfunden und stilisiert.</span>
     <span class="ui-quelle">Frohe Weihnachten!</span>
   </div>
 </footer>
@@ -840,16 +840,16 @@ const USP = [
   ['London',-0.13,51.51,90],['Amsterdam',4.90,52.37,55],['Hamburg',9.99,53.55,60],['Berlin',13.40,52.52,75],
   ['Warschau',21.01,52.23,65],['Prag',14.42,50.08,40],['Wien',16.37,48.21,50],['München',11.58,48.14,70],
   ['Mailand',9.19,45.46,85],['Rom',12.50,41.90,60],['Stockholm',18.07,59.33,45],
-].map((a,i)=>({id:i+1,name:'CD '+a[0],stadt:a[0],lon:a[1],lat:a[2],vol:a[3]}));
+].map((a,i)=>({id:i+1,name:'USP '+a[0],stadt:a[0],lon:a[1],lat:a[2],vol:a[3]}));
 const VZ = [
-  {id:'NW',name:'DC Nordwest', lon:3.6, lat:51.0, cap:300, pick:0.55, fix:0,  option:false},
-  {id:'SW',name:'DC Südwest',  lon:1.5, lat:44.0, cap:300, pick:0.30, fix:0,  option:false},
-  {id:'M', name:'DC Mitte',    lon:10.0,lat:49.6, cap:300, pick:0.85, fix:0,  option:false},
-  {id:'O', name:'DC Ost',      lon:19.6,lat:50.4, cap:300, pick:0.20, fix:0,  option:false},
+  {id:'NW',name:'VZ Nordwest', lon:3.6, lat:51.0, cap:300, pick:0.55, fix:0,  option:false},
+  {id:'SW',name:'VZ Südwest',  lon:1.5, lat:44.0, cap:300, pick:0.30, fix:0,  option:false},
+  {id:'M', name:'VZ Mitte',    lon:10.0,lat:49.6, cap:300, pick:0.85, fix:0,  option:false},
+  {id:'O', name:'VZ Ost',      lon:19.6,lat:50.4, cap:300, pick:0.20, fix:0,  option:false},
   {id:'N', name:'Option Nord', lon:12.0,lat:56.0, cap:220, pick:0.40, fix:40, option:true},
   {id:'S', name:'Option Süd',  lon:11.8,lat:44.4, cap:340, pick:0.15, fix:55, option:true},
 ];
-const MINSHARE=0.4;             // Mindestauslastung je aktivem DC
+const MINSHARE=0.4;             // Mindestauslastung je aktivem VZ
 const rad=x=>x*Math.PI/180;
 function km(a,b){const R=6371,dLat=rad(b.lat-a.lat),dLon=rad(b.lon-a.lon);
   const h=Math.sin(dLat/2)**2+Math.cos(rad(a.lat))*Math.cos(rad(b.lat))*Math.sin(dLon/2)**2;
@@ -896,7 +896,7 @@ function optimum(active,pick){
   const fix=VZ.reduce((s,v,j)=>s+(active[j]&&v.option?v.fix:0),0);
   return {assign:bestA,total:best+fix};
 }
-function nearestAssign(active){ // intuitive Startlösung: nächstes DC mit freier Kapazität
+function nearestAssign(active){ // intuitive Startlösung: nächstes VZ mit freier Kapazität
   const load=new Array(VZ.length).fill(0), a=new Array(USP.length).fill(0);
   [...USP.keys()].sort((x,y)=>USP[y].vol-USP[x].vol).forEach(i=>{
     const js=VZ.map((v,j)=>j).filter(j=>active[j]).sort((p,q)=>KM[i][p]-KM[i][q]);
@@ -915,16 +915,16 @@ const USP = [
   ['London',-0.13,51.51,90],['Amsterdam',4.90,52.37,55],['Hamburg',9.99,53.55,60],['Berlin',13.40,52.52,75],
   ['Warschau',21.01,52.23,65],['Prag',14.42,50.08,40],['Wien',16.37,48.21,50],['München',11.58,48.14,70],
   ['Mailand',9.19,45.46,85],['Rom',12.50,41.90,60],['Stockholm',18.07,59.33,45],
-].map((a,i)=>({id:i+1,name:'CD '+a[0],stadt:a[0],lon:a[1],lat:a[2],vol:a[3]}));
+].map((a,i)=>({id:i+1,name:'USP '+a[0],stadt:a[0],lon:a[1],lat:a[2],vol:a[3]}));
 const VZ = [
-  {id:'NW',name:'DC Nordwest', lon:3.6, lat:51.0, cap:300, pick:0.55, fix:0,  option:false},
-  {id:'SW',name:'DC Südwest',  lon:1.5, lat:44.0, cap:300, pick:0.30, fix:0,  option:false},
-  {id:'M', name:'DC Mitte',    lon:10.0,lat:49.6, cap:300, pick:0.85, fix:0,  option:false},
-  {id:'O', name:'DC Ost',      lon:19.6,lat:50.4, cap:300, pick:0.20, fix:0,  option:false},
+  {id:'NW',name:'VZ Nordwest', lon:3.6, lat:51.0, cap:300, pick:0.55, fix:0,  option:false},
+  {id:'SW',name:'VZ Südwest',  lon:1.5, lat:44.0, cap:300, pick:0.30, fix:0,  option:false},
+  {id:'M', name:'VZ Mitte',    lon:10.0,lat:49.6, cap:300, pick:0.85, fix:0,  option:false},
+  {id:'O', name:'VZ Ost',      lon:19.6,lat:50.4, cap:300, pick:0.20, fix:0,  option:false},
   {id:'N', name:'Option Nord', lon:12.0,lat:56.0, cap:220, pick:0.40, fix:40, option:true},
   {id:'S', name:'Option Süd',  lon:11.8,lat:44.4, cap:340, pick:0.15, fix:55, option:true},
 ];
-const MINSHARE=0.4;             // Mindestauslastung je aktivem DC
+const MINSHARE=0.4;             // Mindestauslastung je aktivem VZ
 const rad=x=>x*Math.PI/180;
 function km(a,b){const R=6371,dLat=rad(b.lat-a.lat),dLon=rad(b.lon-a.lon);
   const h=Math.sin(dLat/2)**2+Math.cos(rad(a.lat))*Math.cos(rad(b.lat))*Math.sin(dLon/2)**2;
@@ -971,7 +971,7 @@ function optimum(active,pick){
   const fix=VZ.reduce((s,v,j)=>s+(active[j]&&v.option?v.fix:0),0);
   return {assign:bestA,total:best+fix};
 }
-function nearestAssign(active){ // intuitive Startlösung: nächstes DC mit freier Kapazität
+function nearestAssign(active){ // intuitive Startlösung: nächstes VZ mit freier Kapazität
   const load=new Array(VZ.length).fill(0), a=new Array(USP.length).fill(0);
   [...USP.keys()].sort((x,y)=>USP[y].vol-USP[x].vol).forEach(i=>{
     const js=VZ.map((v,j)=>j).filter(j=>active[j]).sort((p,q)=>KM[i][p]-KM[i][q]);
@@ -992,7 +992,7 @@ const px=(lon)=> (lon+10)*15, py=(lat)=> (64-lat)*25;
 const OUTLINES=[[[-9.0,37.0],[-9.5,38.7],[-8.8,40.2],[-8.7,41.1],[-9.3,43.0],[-8.0,43.7],[-5.8,43.6],[-3.8,43.5],[-1.5,43.5],[-1.2,45.5],[-1.2,46.2],[-2.2,47.2],[-4.7,48.3],[-3.0,48.8],[-1.6,49.7],[0.1,49.5],[1.8,50.9],[3.0,51.3],[4.0,52.0],[4.7,52.9],[6.5,53.4],[7.0,53.4],[8.7,53.9],[8.1,55.0],[8.1,56.5],[10.6,57.7],[10.3,56.3],[9.8,55.0],[10.2,54.4],[10.9,54.0],[12.1,54.2],[13.6,54.6],[14.3,53.9],[16.5,54.5],[18.6,54.4],[20.0,54.8],[21.1,55.7],[21.0,56.5],[24.1,57.0],[24.5,58.4],[24.7,59.5],[28.0,59.5],[30.2,59.95],[28.7,60.7],[26.9,60.5],[25.0,60.15],[22.2,60.4],[21.5,61.5],[21.6,63.1],[25.4,65.0],[24.1,65.8],[22.2,65.6],[20.3,63.8],[17.3,62.4],[17.2,60.7],[18.9,59.3],[16.8,58.6],[16.4,56.7],[15.6,56.2],[14.2,55.4],[13.0,55.6],[12.7,56.0],[11.9,57.7],[10.7,59.5],[10.7,59.9],[8.0,58.1],[5.7,59.0],[5.2,60.4],[5.0,62.0],[7.0,63.0],[10.0,63.5],[12.0,66.0],[12.0,72.0],[36.0,72.0],[36.0,46.5],[30.7,46.5],[29.7,45.2],[28.7,44.2],[27.9,43.2],[27.5,42.5],[28.0,41.6],[26.5,40.7],[26.2,40.2],[25.9,40.85],[24.4,40.9],[23.8,40.2],[22.9,40.5],[22.9,39.2],[24.0,37.9],[23.0,36.5],[21.7,36.8],[21.4,38.2],[20.7,39.0],[19.9,39.7],[19.4,40.4],[19.4,41.3],[19.1,42.0],[18.1,42.6],[16.4,43.5],[15.2,44.1],[14.4,45.3],[13.6,45.1],[13.7,45.7],[12.4,45.4],[12.5,44.9],[13.5,43.6],[16.0,41.9],[16.9,41.1],[18.5,40.1],[17.2,40.4],[16.6,39.3],[15.7,37.9],[16.0,38.9],[15.6,40.0],[14.2,40.8],[12.2,41.8],[10.3,43.5],[9.8,44.1],[8.9,44.4],[7.3,43.7],[6.0,43.1],[5.0,43.3],[3.7,43.4],[3.0,42.7],[3.2,42.3],[2.2,41.4],[0.8,40.7],[-0.3,39.4],[-0.7,37.6],[-2.0,36.8],[-5.6,36.0],[-6.3,36.5],[-7.4,37.2]],[[-5.7,50.1],[-3.0,50.7],[1.3,51.2],[1.7,52.5],[0.3,53.0],[-0.2,54.0],[-1.5,55.0],[-2.0,56.0],[-2.0,57.5],[-3.4,57.7],[-4.0,58.6],[-5.1,58.6],[-6.0,57.5],[-5.5,56.0],[-4.8,55.0],[-3.2,54.8],[-3.0,53.4],[-4.5,53.3],[-4.2,52.5],[-5.2,51.8],[-3.2,51.4],[-4.5,51.0]],[[-6.0,52.2],[-6.1,53.5],[-5.7,54.5],[-7.2,55.2],[-8.6,54.3],[-10.0,53.8],[-9.8,52.2],[-10.3,51.8],[-8.4,51.6]],[[12.5,38.0],[15.6,38.2],[15.1,36.7],[12.4,37.5]],[[8.2,40.9],[9.7,41.0],[9.5,39.2],[8.5,39.0]],[[8.6,42.4],[9.4,43.0],[9.5,41.4],[8.8,41.6]],[[11.0,55.6],[12.6,56.0],[12.6,55.4],[11.5,55.2]]];
 const U=USP.map(u=>({x:px(u.lon),y:py(u.lat)})), V=VZ.map(v=>({x:px(v.lon),y:py(v.lat)}));
 const LABEL=['l','l','r','r','l','r'], LDY=[0,0,0,8,0,0];
-const SHORT=n=>n.replace('DC ','').replace('Option ','Opt. ');                 // Seite des DC-Labels
+const SHORT=n=>n.replace('VZ ','').replace('Option ','Opt. ');                 // Seite des VZ-Labels
 
 (function relax(){
   const M=matchMedia('(max-width:640px)').matches, K=M?1.25:1, GAP=M?18:12;
@@ -1021,7 +1021,7 @@ function makeRound(strict=true){
   let best=null;
   for(let t=0;t<8;t++){
     const p=VZ.map(r), o=optimum(BASE,p); if(!o) continue;
-    if(strict){                                           // ein anderes Netzwerk (5. DC) soll spürbar günstiger sein
+    if(strict){                                           // ein anderes Netzwerk (5. VZ) soll spürbar günstiger sein
       const gl=Math.min(...ACT_CFG.map(c=>{const x=optimum(c,p);return x?x.total:Infinity;}));
       const adv=o.total/gl-1; if(adv<0.03||adv>0.18) continue;
     }
@@ -1029,7 +1029,7 @@ function makeRound(strict=true){
       const a=near.slice(), n=2+Math.floor(Math.random()*5);
       for(let c=0;c<n;c++){
         const i=Math.floor(Math.random()*USP.length), rank=ACT.slice().sort((x,y)=>KM[i][x]-KM[i][y]);
-        a[i]=rank[1+Math.floor(Math.random()*2)];            // zweit- oder drittnächstes DC
+        a[i]=rank[1+Math.floor(Math.random()*2)];            // zweit- oder drittnächstes VZ
       }
       const ev=evaluate(a,BASE,p); if(!ev.ok) continue;
       const g=ev.total/o.total-1;
@@ -1060,7 +1060,7 @@ function build(){
     mk('circle',{class:'spur',cx:x,cy:y,r:26},g);
     el['b'+j]=mk('circle',{class:'bogen',cx:x,cy:y,r:26,transform:`rotate(-90 ${x} ${y})`,'stroke-dasharray':`0 ${C}`,stroke:COLORS[j]},g);
     mk('circle',{class:'vzkern',cx:x,cy:y,r:18,fill:COLORS[j]},g);
-    mk('text',{class:'vzkurz',x:x,y:y+5,'text-anchor':'middle'},g).textContent='DC';
+    mk('text',{class:'vzkurz',x:x,y:y+5,'text-anchor':'middle'},g).textContent='VZ';
     const side=LABEL[j], ax=(side==='l'||side==='bl')?'end':(side==='r'||side==='ar')?'start':'middle', tx=side==='l'?x-34:side==='r'?x+34:side==='ar'?x+28:side==='bl'?x+10:x, ty0=side==='bl'?y+46:side==='ar'?y-46:y-6+LDY[j];
     const t1=mk('text',{class:'vzname',x:tx,y:ty0,'text-anchor':ax},g); t1.textContent=SHORT(v.name);
     el['t2'+j]=mk('text',{class:'vzlast vzl2',x:tx,y:ty0+15,'text-anchor':ax},g);
@@ -1128,7 +1128,7 @@ function assign(i,j){if(S.assign[i]===j)return;S.assign[i]=j;S.moves++;S.reveale
 function cheapest(i){let b=-1,bc=Infinity;VZ.forEach((v,j)=>{if(!S.active[j])return;const c=transport(i,j)+pickCost(i,j,S.pick);if(c<bc){bc=c;b=j;}});return b;}
 function toggleOpt(j){
   const on=!S.active[j];
-  if(on) VZ.forEach((v,k)=>{ if(v.option&&k!==j) S.active[k]=false; });   // nur ein Standort fürs 5. DC
+  if(on) VZ.forEach((v,k)=>{ if(v.option&&k!==j) S.active[k]=false; });   // nur ein Standort fürs 5. VZ
   S.active[j]=on;
   S.assign=S.assign.map((a,i)=>S.active[a]?a:cheapest(i));
   S.moves=0;S.revealed=false;S.won=false;render(true);
@@ -1138,7 +1138,7 @@ function reset(){S.active=BASE.slice();S.assign=START.slice();S.pick=PICK0.slice
 function reroll(){ROUND=makeRound();START=ROUND.a;PICK0=ROUND.p;reset();}
 
 const OPTIDX=VZ.map((v,j)=>v.option?j:-1).filter(j=>j>=0);
-const CFG=[BASE.slice(),...OPTIDX.map(j=>{const c=BASE.slice();c[j]=true;return c;})];   // alle möglichen Netzwerke: 4 VZ, 4 DC + Option 1, 4 DC + Option 2
+const CFG=[BASE.slice(),...OPTIDX.map(j=>{const c=BASE.slice();c[j]=true;return c;})];   // alle möglichen Netzwerke: 4 VZ, 4 VZ + Option 1, 4 VZ + Option 2
 const cfgOf=act=>{const k=OPTIDX.findIndex(j=>act[j]);return k<0?0:k+1;};
 const globalBest=opts=>{let gi=-1,gt=Infinity;opts.forEach((o,i)=>{if(o&&o.total<gt){gt=o.total;gi=i;}});return gi;};
 let worker=null,reqTimer=null;
@@ -1190,10 +1190,10 @@ function render(moved){
   $('kzKostenInfo').textContent=`T€ pro Woche. Transport ${fmt(e.transport)}, Pick ${fmt(e.pick)}`;
   $('kzZuege').textContent=S.moves; $('mbZuege').textContent=S.moves; $('mbKosten').textContent=fmt(e.total); $('mbKap').textContent=`${nAct-bad.length} / ${nAct}`; $('mbKap').classList.toggle('rot',bad.length>0);
   $('kzKap').textContent=`${nAct-bad.length} / ${nAct}`;
-  $('kzKapInfo').innerHTML=bad.length?`<span class="ui-status rot">${bad.map(b=>VZ[b.j].name+' '+b.t).join(', ')}</span>`:`<span class="ui-status">Alle DC im Rahmen</span>`;
+  $('kzKapInfo').innerHTML=bad.length?`<span class="ui-status rot">${bad.map(b=>VZ[b.j].name+' '+b.t).join(', ')}</span>`:`<span class="ui-status">Alle VZ im Rahmen</span>`;
   const opts=optNow(), cfg=cfgOf(S.active), opt=opts?opts[cfg]:undefined;
   const bar=(id,v)=>$(id).style.setProperty('--w',v);
-  $('lLoc').textContent=`Optimum mit ${nAct} DC`;
+  $('lLoc').textContent=`Optimum mit ${nAct} VZ`;
   if(opts===undefined){$('kzScore').textContent='…';$('mbScore').textContent='…';$('kzScoreInfo').textContent='Optimum wird berechnet';$('sLoc').textContent='…';$('sGlob').textContent='…';bar('bLoc',0);bar('bGlob',0);$('erfolg').classList.remove('an');}
   else if(!opt){$('kzScore').textContent='–';$('kzScoreInfo').textContent='Kein gültiges Netzwerk';$('sLoc').textContent='–';$('sGlob').textContent='–';bar('bLoc',0);bar('bGlob',0);$('erfolg').classList.remove('an');}
   else{
@@ -1206,18 +1206,18 @@ function render(moved){
     else{
       const locOK=locEx, globOK=globEx; tier=globOK?2:locOK?1:0;
       $('kzScore').textContent=sLoc;$('mbScore').textContent=sLoc;$('sLoc').textContent=sLoc;$('sGlob').textContent=sGlob;bar('bLoc',locEx?100:Math.min(99.9,opt.total/e.total*100));bar('bGlob',globEx?100:Math.min(99.9,gOpt.total/e.total*100));
-      $('kzScoreInfo').textContent=locOK?`Optimum mit ${nAct} DC erreicht. Globales Optimum ${globOK?'erreicht':'nicht erreicht'}.`:`${fmt(gap)} % über dem Optimum mit ${nAct} DC.`;
+      $('kzScoreInfo').textContent=locOK?`Optimum mit ${nAct} VZ erreicht. Globales Optimum ${globOK?'erreicht':'nicht erreicht'}.`:`${fmt(gap)} % über dem Optimum mit ${nAct} VZ.`;
     }
     const neu=tier>S.won;
     if(neu){S.won=tier;celebrate();} else if(tier<S.won) S.won=tier;
     if(tier===0) $('erfolg').classList.remove('an');
-    const netz=cfg===0?'nur die 4 bestehenden DC':'4 DC plus '+VZ[OPTIDX[cfg-1]].name;
+    const netz=cfg===0?'nur die 4 bestehenden VZ':'4 VZ plus '+VZ[OPTIDX[cfg-1]].name;
     if(tier===2){
       $('erfolgTitel').textContent=S.revealed==='global'?'Das ist das globale Optimum':'Globales Optimum gefunden';
       $('erfolgText').textContent=S.revealed==='global'?`Der günstigste Aufbau: ${netz} mit ${fmt(gOpt.total)} T€ pro Woche.`:`Du hast ${S.moves} Züge gebraucht. Kein anderes Netzwerk ist günstiger. Ändere die Pickpreise und probiere es noch einmal.`;
     } else if(tier===1){
-      $('erfolgTitel').textContent=S.revealed==='local'?'Das ist die optimale Zuordnung':`Optimum mit ${nAct} DC gefunden`;
-      $('erfolgText').textContent=(S.revealed==='local'?`Der Optimizer verteilt die CDs so: ${fmt(opt.total)} T€ pro Woche bei ${nAct} DC. `:`Du hast ${S.moves} Züge gebraucht. `)+`Das globale Optimum liegt in einem anderen Netzwerk. ${nAct===4?'Teste einen Standort für das 5. DC.':'Teste den anderen Standort oder bleibe bei 4 DC.'}`;
+      $('erfolgTitel').textContent=S.revealed==='local'?'Das ist die optimale Zuordnung':`Optimum mit ${nAct} VZ gefunden`;
+      $('erfolgText').textContent=(S.revealed==='local'?`Der Optimizer verteilt die USPs so: ${fmt(opt.total)} T€ pro Woche bei ${nAct} VZ. `:`Du hast ${S.moves} Züge gebraucht. `)+`Das globale Optimum liegt in einem anderen Netzwerk. ${nAct===4?'Teste einen Standort für das 5. VZ.':'Teste den anderen Standort oder bleibe bei 4 VZ.'}`;
     }
     if(neu&&tier>0){ const b=$('erfolg'); b.classList.add('an'); clearTimeout(toastT); toastT=setTimeout(()=>b.classList.remove('an'),8000); }
   }
@@ -1249,7 +1249,7 @@ function render(moved){
 }
 function panel(e){
   const box=$('panel'); const sheet=MOB&&S.sel!==null; box.classList.toggle('sheet',sheet); document.body.classList.toggle('sheetoffen',sheet);
-  if(S.sel===null){box.innerHTML=`<div class="auswahl-leer"><p>Tippe in der Karte auf einen CD. Dann siehst Du für jedes DC die Menge, Transport- und Pickkosten und was ein Wechsel an den Gesamtkosten ändert.</p><div class="ui-kasten mint"><b>Tipp</b><span>Ein DC mit günstigem Pickpreis kann sich trotz längerer Hauptläufe lohnen. Die Mindestauslastung hält aber jedes DC im Spiel.</span></div></div>`;return;}
+  if(S.sel===null){box.innerHTML=`<div class="auswahl-leer"><p>Tippe in der Karte auf einen USP. Dann siehst Du für jedes VZ die Menge, Transport- und Pickkosten und was ein Wechsel an den Gesamtkosten ändert.</p><div class="ui-kasten mint"><b>Tipp</b><span>Ein VZ mit günstigem Pickpreis kann sich trotz längerer Hauptläufe lohnen. Die Mindestauslastung hält aber jedes VZ im Spiel.</span></div></div>`;return;}
   const i=S.sel,u=USP[i],cj=S.assign[i];
   let h=`<div class="relationen"><div class="relkopf"><span class="ui-pill">${u.name}</span><span class="ui-leise">Menge ${u.vol} Tsd. Kolli pro Woche</span><button type="button" class="ui-btn zweit sx" id="sx" aria-label="Schließen">×</button></div>`;
   VZ.forEach((v,j)=>{ if(!S.active[j])return;
