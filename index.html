@@ -737,12 +737,14 @@ h4{font-size:var(--ui-fs-m);line-height:1.35}
   .steuerkarte,.steuerung{display:contents}
   .ui-sektion .anleitung{order:1;background:#fff;border-radius:var(--ui-r);padding:12px 16px 12px 40px;box-shadow:var(--ui-schatten-weiss);font-size:14px;gap:2px}
   .ui-sektion .minibar{position:sticky;top:0;transform:none;order:2;margin-inline:calc(-1 * var(--ui-rand));padding-inline:var(--ui-rand);border-radius:0 0 var(--ui-r-klein) var(--ui-r-klein)}
-  .ui-sektion .spiel{order:3}
+  .spiel{display:contents}
+  .ui-sektion .spiel>section:first-child{order:3}
+  .ui-sektion .spiel>section:last-child{order:5}
   .ui-sektion .steuerung .rechts{order:4;display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0;width:auto;background:#fff;border-radius:var(--ui-r);padding:16px;box-shadow:var(--ui-schatten-weiss)}
   .steuerung .rechts .ui-btn{width:100%;min-height:48px;padding:0 8px;font-size:14px}
-  .ui-sektion .kennzahlen{order:5}
-  .ui-sektion>.ui-seite>.ui-karte[aria-label="VZ und Pickpreise"]{order:6}
-  .ui-sektion>.ui-seite>.ui-kasten{order:7}
+  .ui-sektion .kennzahlen{order:6}
+  .ui-sektion>.ui-seite>.ui-karte[aria-label="VZ und Pickpreise"]{order:7}
+  .ui-sektion>.ui-seite>.ui-kasten{order:8}
   .vzkasten .ui-btn{min-height:44px}
   .kz-zuege{display:none}
   .kz-score{order:-1}
