@@ -710,12 +710,14 @@ h4{font-size:var(--ui-fs-m);line-height:1.35}
 .minibar b{display:block;font:700 18px/1.3 var(--ui-brand);color:var(--ui-zahl);font-variant-numeric:tabular-nums}
 .minibar b.rot{color:var(--pal-status-rot)}
 
-.erfolg.an{position:fixed;left:16px;right:16px;bottom:16px;margin:0 auto;max-width:560px;z-index:45;box-shadow:var(--ui-schatten-hover)}
+.erfolg.an{position:fixed;left:50%;top:42%;right:auto;bottom:auto;transform:translate(-50%,-50%);margin:0;max-width:90vw;z-index:60;pointer-events:none;padding:14px 32px;border-radius:999px;background:rgba(40,167,100,.62);color:#fff;text-align:center;box-shadow:0 4px 20px rgba(0,80,40,.18);backdrop-filter:none}
+.erfolg.an b{color:#fff;font-size:1.35rem;text-shadow:0 1px 3px rgba(0,60,30,.45)}
+.erfolg #erfolgText{display:none}
 .erfolg{background:var(--ui-t2)}
 .pickzeile input[type=range]{min-height:44px}
 @media (max-width:640px){
   :root{--ui-rand:16px}
-  #panel.sheet{position:fixed;left:8px;right:8px;bottom:8px;z-index:35;max-height:46vh;overflow:auto;background:#fff;border-radius:16px;padding:12px;box-shadow:0 -4px 24px rgba(10,26,79,.25)}
+  #panel.sheet{position:fixed;left:8px;right:8px;bottom:8px;z-index:50;max-height:46vh;overflow:auto;background:#fff;border-radius:16px;padding:12px;box-shadow:0 -4px 24px rgba(10,26,79,.25)}
   #panel.sheet .relationen{gap:6px}
   #panel.sheet .relkopf{position:sticky;top:-12px;background:#fff;z-index:1;padding:4px 0 6px}
   #panel.sheet .sx{display:inline-flex;align-items:center;justify-content:center;margin-left:auto;min-width:44px;min-height:44px;padding:0;font-size:26px;line-height:1}
@@ -727,7 +729,7 @@ h4{font-size:var(--ui-fs-m);line-height:1.35}
   #panel.sheet .rel .voll{font-size:13px;line-height:1.25}
   #panel.sheet .rel{padding:6px 10px}
   body.sheetoffen{padding-bottom:46vh}
-  .erfolg.an{bottom:auto;top:72px}
+  .erfolg.an{top:38%}
   #karte .stadt{display:none}
   .ui-seitenkopf{padding-block:20px calc(20px + 57px)}
   .ui-seitenkopf h1{font-size:1.5rem}
@@ -795,7 +797,7 @@ h4{font-size:var(--ui-fs-m);line-height:1.35}
     </section>
 
     <section class="ui-kennzahlen kennzahlen" aria-live="polite">
-      <div class="ui-kz"><span class="ui-label">Gesamtkosten</span><span class="ui-gross" id="kzKosten">–</span><span class="ui-info" id="kzKostenInfo">T€ pro Woche</span></div>
+      <div class="ui-kz"><span class="ui-label">Gesamtkosten</span><span class="ui-gross" id="kzKosten">–</span><span class="ui-info" id="kzKostenInfo">T€ pro Jahr</span></div>
       <div class="ui-kz kz-score"><span class="ui-label">Score</span><span class="ui-gross" id="kzScore">–</span><span class="ui-info" id="kzScoreInfo">Abstand zum Optimum</span>
         <div class="sbalken"><div class="szeile"><span id="lLoc">Optimum mit 4 VZ</span><b id="sLoc">–</b></div><div class="ui-fortschritt"><i id="bLoc" style="--w:0"></i></div></div>
         <div class="sbalken"><div class="szeile"><span>Globales Optimum</span><b id="sGlob">–</b></div><div class="ui-fortschritt"><i id="bGlob" style="--w:0"></i></div></div></div>
@@ -815,10 +817,6 @@ h4{font-size:var(--ui-fs-m);line-height:1.35}
       <section class="ui-karte keinlift" aria-label="Kosten und Mengen">
         <h2 style="font-size:var(--ui-fs-l)">Kosten und Mengen</h2>
         <div id="panel"></div>
-        <div class="ui-kasten" style="margin-top:var(--ui-a-m)">
-          <h3>So rechnet das Spiel</h3>
-          <p>Jede Relation von USP zu VZ hat eine Menge und Kosten: Transport (Menge mal Entfernung mal Kostensatz) plus Pick (Menge mal Pickpreis des VZ). Ein neuer Standort kostet zusätzlich Fixkosten. Jedes VZ braucht eine Mindestauslastung und darf seine Kapazität nicht überschreiten. Das Optimum bestimmt der Optimizer exakt.</p>
-        </div>
       </section>
     </div>
 
@@ -832,7 +830,7 @@ h4{font-size:var(--ui-fs-m);line-height:1.35}
 
 <footer class="ui-fuss">
   <div class="ui-seite">
-    <span class="ui-quelle">Fiktive Beispieldaten für die UDO-Vorstellung. Kosten in T€ pro Woche, Mengen in Tsd. Kolli pro Woche, Pickpreis in € pro Kolli. Standorte, Preise und Karte sind frei erfunden und stilisiert.</span>
+    <span class="ui-quelle">Fiktive Beispieldaten für die UDO-Vorstellung. Kosten in T€ pro Jahr, Mengen in Tsd. Kolli pro Jahr, Pickpreis in € pro Kolli. Standorte, Preise und Karte sind frei erfunden und stilisiert.</span>
     <span class="ui-quelle">Frohe Weihnachten!</span>
   </div>
 </footer>
@@ -1192,7 +1190,7 @@ let toastT=null;
 function render(moved){
   const e=evalNow(S.assign), nAct=S.active.filter(Boolean).length, bad=violations(e);
   countTo($('kzKosten'),shown,e.total);shown=e.total;
-  $('kzKostenInfo').textContent=`T€ pro Woche. Transport ${fmt(e.transport)}, Pick ${fmt(e.pick)}`;
+  $('kzKostenInfo').textContent=`T€ pro Jahr. Transport ${fmt(e.transport)}, Pick ${fmt(e.pick)}`;
   $('kzZuege').textContent=S.moves; $('mbZuege').textContent=S.moves; $('mbKosten').textContent=fmt(e.total); $('mbKap').textContent=`${nAct-bad.length} / ${nAct}`; $('mbKap').classList.toggle('rot',bad.length>0);
   $('kzKap').textContent=`${nAct-bad.length} / ${nAct}`;
   $('kzKapInfo').innerHTML=bad.length?`<span class="ui-status rot">${bad.map(b=>VZ[b.j].name+' '+b.t).join(', ')}</span>`:`<span class="ui-status">Alle VZ im Rahmen</span>`;
@@ -1219,12 +1217,12 @@ function render(moved){
     const netz=cfg===0?'nur die 4 bestehenden VZ':'4 VZ plus '+VZ[OPTIDX[cfg-1]].name;
     if(tier===2){
       $('erfolgTitel').textContent=S.revealed==='global'?'Das ist das globale Optimum':'Globales Optimum gefunden';
-      $('erfolgText').textContent=S.revealed==='global'?`Der günstigste Aufbau: ${netz} mit ${fmt(gOpt.total)} T€ pro Woche.`:`Du hast ${S.moves} Züge gebraucht. Kein anderes Netzwerk ist günstiger. Ändere die Pickpreise und probiere es noch einmal.`;
+      $('erfolgText').textContent=S.revealed==='global'?`Der günstigste Aufbau: ${netz} mit ${fmt(gOpt.total)} T€ pro Jahr.`:`Du hast ${S.moves} Züge gebraucht. Kein anderes Netzwerk ist günstiger. Ändere die Pickpreise und probiere es noch einmal.`;
     } else if(tier===1){
       $('erfolgTitel').textContent=S.revealed==='local'?'Das ist die optimale Zuordnung':`Optimum mit ${nAct} VZ gefunden`;
-      $('erfolgText').textContent=(S.revealed==='local'?`Der Optimizer verteilt die USPs so: ${fmt(opt.total)} T€ pro Woche bei ${nAct} VZ. `:`Du hast ${S.moves} Züge gebraucht. `)+`Das globale Optimum liegt in einem anderen Netzwerk. ${nAct===4?'Teste einen Standort für das 5. VZ.':'Teste den anderen Standort oder bleibe bei 4 VZ.'}`;
+      $('erfolgText').textContent=(S.revealed==='local'?`Der Optimizer verteilt die USPs so: ${fmt(opt.total)} T€ pro Jahr bei ${nAct} VZ. `:`Du hast ${S.moves} Züge gebraucht. `)+`Das globale Optimum liegt in einem anderen Netzwerk. ${nAct===4?'Teste einen Standort für das 5. VZ.':'Teste den anderen Standort oder bleibe bei 4 VZ.'}`;
     }
-    if(neu&&tier>0){ const b=$('erfolg'); b.classList.add('an'); clearTimeout(toastT); toastT=setTimeout(()=>b.classList.remove('an'),8000); }
+    if(neu&&tier>0){ const b=$('erfolg'); $('erfolgTitel').textContent='Optimum erreicht'; $('erfolgText').textContent=''; b.classList.add('an'); clearTimeout(toastT); toastT=setTimeout(()=>b.classList.remove('an'),3500); }
   }
   if(moved){const p=$('kzScore').parentNode;p.classList.remove('pulse');void p.offsetWidth;p.classList.add('pulse');}
 
@@ -1256,7 +1254,7 @@ function panel(e){
   const box=$('panel'); const sheet=MOB&&S.sel!==null; box.classList.toggle('sheet',sheet); document.body.classList.toggle('sheetoffen',sheet);
   if(S.sel===null){box.innerHTML=`<div class="auswahl-leer"><p>Tippe in der Karte auf einen USP. Dann siehst Du für jedes VZ die Menge, Transport- und Pickkosten und was ein Wechsel an den Gesamtkosten ändert.</p><div class="ui-kasten mint"><b>Tipp</b><span>Ein VZ mit günstigem Pickpreis kann sich trotz längerer Hauptläufe lohnen. Die Mindestauslastung hält aber jedes VZ im Spiel.</span></div></div>`;return;}
   const i=S.sel,u=USP[i],cj=S.assign[i];
-  let h=`<div class="relationen"><div class="relkopf"><span class="ui-pill">${u.name}</span><span class="ui-leise">Menge ${u.vol} Tsd. Kolli pro Woche</span><button type="button" class="ui-btn zweit sx" id="sx" aria-label="Schließen">×</button></div>`;
+  let h=`<div class="relationen"><div class="relkopf"><span class="ui-pill">${u.name}</span><span class="ui-leise">Menge ${u.vol} Tsd. Kolli pro Jahr</span><button type="button" class="ui-btn zweit sx" id="sx" aria-label="Schließen">×</button></div>`;
   VZ.forEach((v,j)=>{ if(!S.active[j])return;
     const tr=transport(i,j),pk=pickCost(i,j,S.pick),a=S.assign.slice();a[i]=j;const ev=evalNow(a),dl=ev.total-e.total;
     const notes=[];if(j!==cj){if(ev.load[j]>v.cap+1e-9)notes.push('Kapazität würde überschritten');}else if(e.load[cj]-u.vol<VZ[cj].cap*MINSHARE-1e-9)notes.push('Mindestauslastung würde unterschritten');
